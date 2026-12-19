@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prediction Result | ANN</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <div class="eyebrow">ANN PREDICTION</div>
+    <h1>Prediction Result</h1>
+    <div class="result">{{ result }}</div>
+    <div class="stats">
+      <p><span>Predicted class</span><strong>{{ predicted_class }}</strong></p>
+      <p><span>Prediction confidence</span><strong>{{ confidence }}%</strong></p>
+      <p><span>Probability of class 1</span><strong>{{ class1_probability }}%</strong></p>
+    </div>
+    <a class="button-link" href="{{ url_for('home') }}">Make Another Prediction</a>
+    <p class="foot">The confidence is derived from the model's sigmoid output.</p>
+  </main>
+</body>
+</html>

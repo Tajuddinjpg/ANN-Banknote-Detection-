@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banknote Authentication | ANN</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <div class="eyebrow">ARTIFICIAL INTELLIGENCE • ANN</div>
+    <h1>Banknote Authentication</h1>
+    <p class="intro">Enter the four statistical features to classify a banknote.</p>
+
+    {% if error %}
+      <div class="error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form action="{{ url_for('predict') }}" method="POST">
+      <label for="variance">Variance</label>
+      <input id="variance" name="variance" type="number" step="any" required placeholder="e.g. 3.6216">
+
+      <label for="skewness">Skewness</label>
+      <input id="skewness" name="skewness" type="number" step="any" required placeholder="e.g. 8.6661">
+
+      <label for="curtosis">Curtosis</label>
+      <input id="curtosis" name="curtosis" type="number" step="any" required placeholder="e.g. -2.8073">
+
+      <label for="entropy">Entropy</label>
+      <input id="entropy" name="entropy" type="number" step="any" required placeholder="e.g. -0.44699">
+
+      <button type="submit">Predict Banknote</button>
+    </form>
+    <p class="foot">Powered by a TensorFlow / Keras Artificial Neural Network</p>
+  </main>
+</body>
+</html>
